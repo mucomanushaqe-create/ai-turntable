@@ -1,0 +1,47 @@
+mode = "demo"
+duration = 114.0
+seed = 1
+
+[[at]]
+t = 0.0
+awake = 0
+room = 0.15
+phase = 0.2
+sparkle = false
+acrylic = false
+caption = "全黑"
+
+[[at]]
+t = 4.0
+awake = 1
+caption = "落针 · 安静"
+
+[[at]]
+t = 24.0
+room = 0.9
+caption = "活跃"
+
+[[at]]
+t = 44.0
+sparkle = true
+caption = "活跃 · 点缀音开"
+
+[[at]]
+t = 60.0
+room = 0.15
+caption = "回到安静"
+
+[[at]]
+t = 74.0
+acrylic = true
+caption = "安静 · 亚克力模拟开"
+
+[[at]]
+t = 86.0
+phase = 1.0
+caption = "入夜"
+
+[[at]]
+t = 104.0
+awake = 0
+caption = "抬针"

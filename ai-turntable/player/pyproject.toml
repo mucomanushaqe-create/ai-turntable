@@ -1,0 +1,24 @@
+[project]
+name = "player"
+version = "0.1.0"
+description = "唱片机：感知、状态、音乐、光、唱臂"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "sounddevice>=0.5",
+    "pygame-ce>=2.5",
+    "pyserial>=3.5",
+    "onnxruntime>=1.32.0",
+    "opensmile>=2.6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

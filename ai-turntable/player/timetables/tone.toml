@@ -1,0 +1,23 @@
+mode = "demo"
+duration = 75.0
+seed = 5
+
+[[at]]
+t = 0.0
+awake = 1
+room = 0.5
+phase = 0.2
+sparkle = false
+acrylic = false
+tone = 0.5
+caption = "平时"
+
+[[at]]
+t = 20.0
+tone = 1.0
+caption = "明亮"
+
+[[at]]
+t = 45.0
+tone = 0.0
+caption = "沉静"
