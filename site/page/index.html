@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover listening gallery</title>
+<meta name="claude:search" content="A listening gallery of 88 round generated covers, each paired with the short sound it makes. Click a cover to hear it, or play a whole row or section in order, with a now-playing bar at the bottom. It looks like a dark record crate of circular album art, grouped into simulated scenes, single-axis sweeps, a pleasure by arousal grid and random points.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a listening table, quiet and dark so the covers carry the colour
+   IDEA a record crate: round sleeves on a dark shelf; the one you pick spins on the platter
+   PICTURE the covers themselves, laid out as in the report; the playing one spins in the bar below
+   COLOUR fixed night palette: ground #0e0e10, ink #f2f0ec, coral #ff6f59 marks what is playing; P amber, A red, D blue chips
+   TYPE Archivo 800 display + Inter text
+   LAYOUT title and section links across the top; sections of cover grids; sticky now-playing bar at the foot; one column under 600px */
+:root{color-scheme:dark;--bg:#0e0e10;--panel:#18181b;--line:#2c2c31;--ink:#f2f0ec;--dim:#a6a3a0;--accent:#ff6f59;--p:#f5a623;--a:#e8505b;--d:#4aa3df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1320px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.top p{color:var(--dim);max-width:68ch;margin:12px 0 0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:var(--panel)}
+.nav a:hover{border-color:var(--accent)}
+</style>
+<header class="band top">
+  <h1>Covers and their sounds</h1>
+  <p>Each cover is drawn by the turntable's network from three numbers: pleasure, arousal and dominance. Its sound is the same network read around four rings. Click a cover to hear its 8-second clip, or play a row in order.</p>
+  <p>The five scenes use simulated sensor readings. All other covers use numbers set directly.</p>
+  <nav class="nav" aria-label="Sections">
+    <a href="#scenes">Five scenes</a><a href="#axis">Each number alone</a><a href="#grid">Pleasure × arousal</a><a href="#random">40 random points</a><a href="#days">Ninety days</a><a href="#atlas">Atlas</a>
+  </nav>
+</header>
+
+<style>
+section.band{border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+.head h2{font-size:clamp(24px,3vw,32px);font-weight:700}
+.head p{color:var(--dim);margin:6px 0 0;max-width:70ch;font-size:15px}
+.playall{background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;min-height:44px}
+.playall:hover{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:7.5em repeat(5,minmax(0,1fr));gap:14px;align-items:center;margin-bottom:14px}
+.rowlab{font-family:Archivo,sans-serif;font-weight:700;font-size:15px}
+.rowlab small{display:block;font-family:Inter,sans-serif;font-weight:400;color:var(--dim);font-size:13px}
+.rowplay{margin-top:6px;background:none;border:0;color:var(--dim);padding:4px 0;font-size:13px;text-decoration:underline}
+.cols{display:grid;grid-template-columns:7.5em repeat(5,minmax(0,1fr));gap:14px;color:var(--dim);font-size:13px;text-align:center;margin-top:-4px}
+.free{display:grid;gap:18px 14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tile{background:none;border:0;padding:0;text-align:center;display:block;width:100%}
+.disc{position:relative;display:block;border-radius:50%;aspect-ratio:1;background:#000;box-shadow:0 0 0 1px var(--line)}
+.disc img{width:100%;height:100%;border-radius:50%;display:block}
+.disc::after{content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.tile:hover .disc{box-shadow:0 0 0 2px var(--dim)}
+.tile.on .disc{box-shadow:0 0 0 3px var(--accent)}
+.tile.on img{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cap{display:block;margin-top:8px;font-size:13px;color:var(--dim);line-height:1.35}
+.cap b{color:var(--ink);font-weight:600;display:block}
+.chips{display:inline-flex;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips i{font-style:normal}
+.cp{color:var(--p)}.ca{color:var(--a)}.cd{color:var(--d)}
+.domstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:560px;margin-top:22px}
+.split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.3fr);gap:clamp(20px,3vw,40px);align-items:start}
+.note{color:var(--dim);font-size:14px}
+@media(max-width:720px){.split{grid-template-columns:1fr}}
+@media(max-width:600px){.row,.cols{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.rowlab{grid-column:1/-1}.cols span:first-child{display:none}.five{grid-template-columns:repeat(3,minmax(0,1fr))}.cap{font-size:13px}.chips{flex-direction:column;gap:0}}
+</style>
+
+<section class="band" id="scenes">
+  <div class="head"><div><h2>Five scenes</h2><p>Simulated voice, heart, breathing and radar readings run through the state program. Each scene's numbers and heart rate set the cover and the swell of its sound.</p></div><button class="playall" data-play="scenes">Play all five</button></div>
+  <div class="free five" id="g-scenes"></div>
+</section>
+
+<section class="band" id="axis">
+  <div class="head"><div><h2>Each number alone</h2><p>One number moves from −0.9 to +0.9 while the other two stay at 0. Listen along a row: arousal changes brightness and loudness, pleasure the chord and roughness, dominance the register.</p></div></div>
+  <div id="g-axis"></div>
+</section>
+
+<section class="band" id="grid">
+  <div class="head"><div><h2>Pleasure × arousal</h2><p>Dominance held at 0. Pleasure runs left to right, arousal from high (top) to low.</p></div><button class="playall" data-play="grid">Play the grid</button></div>
+  <div class="split">
+    <div id="g-grid"></div>
+    <div>
+      <h2 style="font-size:22px">Dominance on its own</h2>
+      <p class="note">Pleasure +0.4 and arousal +0.4, with dominance at −0.8, 0 and +0.8. Low dominance moves the chord an octave up; high dominance an octave down, with fuller bass.</p>
+      <div class="domstrip" id="g-dom"></div>
+      <button class="playall" data-play="dom" style="margin-top:16px">Play these three</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="random">
+  <div class="head"><div><h2>40 random points</h2><p>Random numbers across three objects. Each object starts from its own settings, so the same numbers give each its own style and sound.</p></div><button class="playall" data-play="random">Play all 40</button></div>
+  <div class="free" id="g-random"></div>
+</section>
+
+
+<section class="band" id="days">
+  <div class="head"><div><h2>Ninety days in two rooms</h2><p>A simulation, running the real state program, network and learner for 90 days. Only the rooms are invented: a <span style="color:#f5a623">home</span> (2 people, mornings and evenings) and a <span style="color:#4aa3df">studio</span> (4 people, working hours), each reacting to the patterns in its own hidden way. Both start with the very same object. Each row keeps the same three numbers, so any change you see or hear across the days is the object learning its room.</p></div><button class="playall" data-play="days">Play all 24</button></div>
+  <div id="days-curve" style="margin:4px 0 22px"></div>
+  <div id="g-days"></div>
+  <p class="note">The rooms react in a simple straight-line way with noise levels chosen by hand. One run per room. In the studio, what it learned matches the room's real reactions by day 10 and keeps improving; at home it first learns the wrong way and only turns around after about three weeks. The full account is in the report.</p>
+</section>
+<style>
+.drow{display:grid;grid-template-columns:7.5em repeat(4,minmax(0,1fr));gap:14px;align-items:center;margin-bottom:14px}
+.drow .rowlab .chips{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.droom{font-family:Archivo,sans-serif;font-weight:700;font-size:20px;margin:18px 0 10px}
+@media(max-width:600px){.drow{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.drow .rowlab{grid-column:1/-1}}
+</style>
+
+
+<section class="band" id="atlas">
+  <div class="head"><div><h2>Atlas of the three numbers</h2><p>Every spot is a point in the space: pleasure left to right, arousal bottom to top, and the dominance slider moves through the third direction. Tap or drag across the map to tune in, like a radio: the big cover and its sound follow you. Every cover and sound was made in advance with the real engine, on a grid of 7 × 7 × 5 points.</p></div></div>
+  <div class="atl">
+    <div>
+      <div class="atl-ctl">
+        <span class="atl-lab">Object</span>
+        <span class="atl-seg" role="radiogroup" aria-label="Object">
+          <button data-o="start" aria-pressed="true">Start (day 0)</button><button data-o="home" aria-pressed="false">Home, day 90</button><button data-o="studio" aria-pressed="false">Studio, day 90</button>
+        </span>
+      </div>
+      <div class="atl-ctl">
+        <label class="atl-lab" for="atl-d">Dominance</label>
+        <input type="range" id="atl-d" min="0" max="4" step="1" value="2" style="flex:1">
+        <span id="atl-dv" class="cd" style="min-width:4.5em;font-weight:700">D +0.00</span>
+      </div>
+      <div class="atl-ya">↑ arousal +</div>
+      <div class="atl-mapwrap">
+        <div id="atl-map" class="atl-map" role="grid" aria-label="Pleasure by arousal map. Use arrow keys to move." tabindex="0"></div>
+      </div>
+      <div class="atl-xl"><span>↓ arousal −</span><span>pleasure − ← → pleasure +</span></div>
+    </div>
+    <div class="atl-side">
+      <div class="atl-big" id="atl-img" role="img" aria-label="Selected cover"></div>
+      <div id="atl-read" class="atl-read"></div>
+      <div class="atl-ctl" style="justify-content:center">
+        <button id="atl-play" class="playall" style="margin:0">Play</button>
+        <label style="font-size:13px;color:var(--dim);display:flex;gap:6px;align-items:center"><input type="checkbox" id="atl-snd" checked> Sound while moving</label>
+      </div>
+      <svg id="atl-cube" viewBox="0 0 220 180" style="width:100%;max-width:260px;display:block;margin:10px auto 0" role="img" aria-label="Where the selected point sits in the cube"></svg>
+    </div>
+  </div>
+  <p class="note">Between grid points the atlas shows the nearest one. The home and studio objects are the ones from the ninety-day simulation, so the same spot can look and sound different after a room has shaped the object.</p>
+</section>
+<style>
+.atl{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.atl{grid-template-columns:1fr}}
+.atl-ctl{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.atl-lab{font-size:14px;color:var(--dim);min-width:5.5em}
+.atl-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.atl-seg button{background:none;border:0;padding:8px 14px;font-size:13px;color:var(--dim)}
+.atl-seg button[aria-pressed="true"]{background:var(--accent);color:#1a0d0a;font-weight:700}
+.atl-mapwrap{display:block}
+.atl-ya{font-size:13px;color:var(--a);margin:0 0 6px}
+.atl-xl{display:flex;justify-content:space-between;font-size:13px;margin:6px 0 0}
+.atl-xl span:first-child{color:var(--a)}.atl-xl span:last-child{color:var(--p)}
+.atl-map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;touch-action:none;user-select:none;outline-offset:4px}
+.atl-dot{width:100%;aspect-ratio:1;display:block;border-radius:50%;pointer-events:none;background-size:700% 700%;background-repeat:no-repeat}
+.atl-map .on .atl-dot{box-shadow:0 0 0 3px var(--accent)}
+.atl-big{width:min(100%,340px);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line)}
+.atl-big{background-size:700% 700%;background-repeat:no-repeat}
+.atl-read{text-align:center;margin:12px 0;font-size:15px}
+</style>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(14,14,16,.96);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;z-index:5}
+.bar .mini{width:64px;height:64px;border-radius:50%;background:#000;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.bar .mini img{width:100%;height:100%;display:block}
+.bar.playing .mini img{animation:spin 6s linear infinite}
+.bar .t{font-family:Archivo,sans-serif;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .s{font-size:13px;color:var(--dim)}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:16px}
+.ctl .pp{background:var(--accent);border-color:var(--accent);color:#1a0d0a;font-weight:700}
+.ctl label{font-size:13px;color:var(--dim);display:flex;gap:6px;align-items:center;margin-left:6px;white-space:nowrap}
+@media(max-width:600px){.ctl label{display:none}}
+</style>
+<div class="bar" id="bar" aria-live="polite">
+  <div class="mini"><img id="b-img" alt="" src="media/scene1.jpg"></div>
+  <div><div class="t" id="b-title">Nothing playing</div><div class="s" id="b-sub">Click any cover</div><div class="prog"><i id="b-prog"></i></div></div>
+  <div class="ctl">
+    <button id="b-prev" aria-label="Previous">◀</button>
+    <button id="b-pp" class="pp" aria-label="Play or pause">▶</button>
+    <button id="b-next" aria-label="Next">▶▶</button>
+    <label><input type="checkbox" id="b-auto" checked> Play next</label>
+  </div>
+</div>
+<audio id="au" preload="none"></audio>
+
+<script>
+{
+const DATA = __DATA__;
+const fmt = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips = d => `<span class="chips"><i class="cp">P ${fmt(d.P)}</i><i class="ca">A ${fmt(d.A)}</i><i class="cd">D ${fmt(d.D)}</i></span>`;
+const tile = (d, cap) => `<button class="tile" data-f="${esc(d.file)}" aria-label="Play ${esc(d.label || "cover")}, P ${fmt(d.P)}, A ${fmt(d.A)}, D ${fmt(d.D)}"><span class="disc"><img loading="lazy" src="media/${esc(d.file)}.jpg" alt=""></span><span class="cap">${cap}</span></button>`;
+const by = s => DATA.filter(d => d.section === s);
+
+document.getElementById("g-scenes").innerHTML = by("scenes").map(d => tile(d, `<b>${esc(d.label)}</b>${chips(d)}<br>heart ${d.heart} bpm`)).join("");
+const axis = by("axis"), names = ["pleasure", "arousal", "dominance"], cls = ["cp", "ca", "cd"];
+document.getElementById("g-axis").innerHTML = names.map((n, r) => {
+  const row = axis.slice(r * 5, r * 5 + 5);
+  return `<div class="row"><div class="rowlab ${cls[r]}">${n}<small>others at 0</small><button class="rowplay" data-row="${r}">Play row</button></div>${row.map(d => tile(d, fmt([d.P, d.A, d.D][r]))).join("")}</div>`;
+}).join("") + `<div class="cols"><span></span><span>−0.90</span><span>−0.45</span><span>0</span><span>+0.45</span><span>+0.90</span></div>`;
+const grid = by("grid");
+document.getElementById("g-grid").innerHTML = [0, 1, 2, 3, 4].map(r => {
+  const row = grid.slice(r * 5, r * 5 + 5);
+  return `<div class="row"><div class="rowlab ca">A ${fmt(row[0].A)}<button class="rowplay" data-grow="${r}">Play row</button></div>${row.map(d => tile(d, "")).join("")}</div>`;
+}).join("") + `<div class="cols"><span></span>${grid.slice(0, 5).map(d => `<span class="cp">P ${fmt(d.P)}</span>`).join("")}</div>`;
+document.getElementById("g-dom").innerHTML = by("dom").map(d => tile(d, `<b class="cd">D ${fmt(d.D)}</b>`)).join("");
+document.getElementById("g-random").innerHTML = by("random").map(d => tile(d, `${chips(d)}<br>object ${d.object}`)).join("");
+
+const CURVE = __CURVE__;
+(() => {
+  const W = 760, H = 200, pl = 44, pb = 28, pt = 12, pr = 12, n = 90;
+  const x = i => pl + (W - pl - pr) * i / (n - 1), y = v => pt + (H - pt - pb) * (1 - (v + .4) / 1.4);
+  const col = {home: "#f5a623", studio: "#4aa3df"};
+  let g = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;display:block" role="img" aria-label="Agreement with the room over 90 days, home and studio">`;
+  for (const v of [-.4, 0, .5, 1]) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#2c2c31"/><text x="${pl - 6}" y="${y(v) + 4}" fill="#a6a3a0" font-size="11" text-anchor="end">${v}</text>`;
+  for (const dd of [1, 30, 60, 90]) g += `<text x="${x(dd - 1)}" y="${H - 8}" fill="#a6a3a0" font-size="11" text-anchor="${dd === 90 ? "end" : dd === 1 ? "start" : "middle"}">day ${dd}</text>`;
+  for (const r in CURVE) {
+    g += `<polyline fill="none" stroke="${col[r]}" stroke-width="2.5" points="${CURVE[r].map((v, i) => x(i) + "," + y(v)).join(" ")}"/>`;
+    g += `<text x="${W - pr}" y="${y(CURVE[r][n - 1]) - 7}" fill="${col[r]}" font-size="12" text-anchor="end">${r}</text>`;
+  }
+  g += `</svg><div class="note" style="margin-top:4px">Agreement between what the object learned and how its room really reacts (1 = same direction, 0 = unrelated, below 0 = the wrong way).</div>`;
+  document.getElementById("days-curve").innerHTML = g;
+  const days = by("days"), dlist = [0, 7, 30, 90], pts = ["quiet, low", "lively, warm", "tense, leaning in"];
+  document.getElementById("g-days").innerHTML = ["home", "studio"].map(r =>
+    `<div class="droom" style="color:${col[r]}">${r}</div>` + pts.map(p => {
+      const row = dlist.map(dd => days.find(d => d.room === r && d.day === dd && d.point === p));
+      return `<div class="drow"><div class="rowlab">${p}${chips(row[0])}</div>${row.map(d => tile(d, `day ${d.day}`)).join("")}</div>`;
+    }).join("")).join("");
+})();
+
+const au = document.getElementById("au"), bar = document.getElementById("bar");
+const bImg = document.getElementById("b-img"), bTitle = document.getElementById("b-title"), bSub = document.getElementById("b-sub");
+const bProg = document.getElementById("b-prog"), bPP = document.getElementById("b-pp"), bAuto = document.getElementById("b-auto");
+let queue = [], qi = -1;
+const byFile = Object.fromEntries(DATA.map(d => [d.file, d]));
+const titleOf = d => d.section === "days" ? `${d.room[0].toUpperCase() + d.room.slice(1)}, day ${d.day}: ${d.point}` : d.section === "scenes" ? d.label : d.section === "random" ? `Random point, object ${d.object}` :
+  d.section === "grid" ? "Pleasure × arousal grid" : d.section === "dom" ? "Dominance strip" : `Each number alone: ${d.label}`;
+
+function mark() {
+  const f = queue[qi];
+  document.querySelectorAll(".tile.on").forEach(t => t.classList.remove("on"));
+  if (f && !au.paused) document.querySelectorAll(`.tile[data-f="${CSS.escape(f)}"]`).forEach(t => t.classList.add("on"));
+  bar.classList.toggle("playing", !!f && !au.paused);
+  bPP.textContent = au.paused ? "▶" : "❚❚";
+}
+function playAt(i) {
+  if (i < 0 || i >= queue.length) { mark(); return; }
+  qi = i; const d = byFile[queue[i]];
+  au.src = `media/${d.file}.mp3`;
+  bImg.src = `media/${d.file}.jpg`;
+  bTitle.textContent = titleOf(d);
+  bSub.textContent = `P ${fmt(d.P)}   A ${fmt(d.A)}   D ${fmt(d.D)}` + (d.heart ? `   heart ${d.heart} bpm` : "") + (queue.length > 1 ? `   (${i + 1} of ${queue.length})` : "");
+  const p = au.play(); if (p && p.catch) p.catch(() => mark());
+}
+function startQueue(files, i = 0) { queue = files; playAt(i); }
+function sectionFiles(sec) { return [...document.querySelectorAll(`#g-${sec} .tile`)].map(t => t.dataset.f); }
+
+document.body.addEventListener("click", e => {
+  const t = e.target.closest(".tile");
+  if (t) {
+    const f = t.dataset.f;
+    if (queue[qi] === f && !au.paused) { au.pause(); return; }
+    if (queue[qi] === f && au.paused && au.src) { au.play().catch(() => {}); return; }
+    const sec = t.closest("[id^=g-]").id.slice(2), files = sectionFiles(sec);
+    startQueue(files, files.indexOf(f)); return;
+  }
+  const pa = e.target.closest("[data-play]");
+  if (pa) { startQueue(sectionFiles(pa.dataset.play)); return; }
+  const rp = e.target.closest("[data-row]");
+  if (rp) { const r = +rp.dataset.row; startQueue(axis.slice(r * 5, r * 5 + 5).map(d => d.file)); return; }
+  const gp = e.target.closest("[data-grow]");
+  if (gp) { const r = +gp.dataset.grow; startQueue(grid.slice(r * 5, r * 5 + 5).map(d => d.file)); }
+});
+bPP.addEventListener("click", () => {
+  if (qi < 0) { startQueue(sectionFiles("scenes")); return; }
+  if (au.paused) au.play().catch(() => {}); else au.pause();
+});
+document.getElementById("b-prev").addEventListener("click", () => playAt(Math.max(qi - 1, 0)));
+document.getElementById("b-next").addEventListener("click", () => playAt(qi + 1));
+au.addEventListener("play", mark); au.addEventListener("pause", mark);
+au.addEventListener("ended", () => { if (bAuto.checked && qi + 1 < queue.length) playAt(qi + 1); else mark(); });
+au.addEventListener("timeupdate", () => { bProg.style.width = au.duration ? (100 * au.currentTime / au.duration) + "%" : "0"; });
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  if (e.code === "Space" && qi >= 0) { e.preventDefault(); bPP.click(); }
+  else if (e.key === "ArrowRight" && qi >= 0) playAt(qi + 1);
+  else if (e.key === "ArrowLeft" && qi > 0) playAt(qi - 1);
+});
+}
+</script>
+
+<script>
+(() => {
+  const PV = [-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9], DV = [-0.8, -0.4, 0, 0.4, 0.8];
+  const NAMES = {start: "Start (day 0)", home: "Home, day 90", studio: "Studio, day 90"};
+  let ob = "start", d = 2, sel = [3, 3], playing = false;
+  const map = document.getElementById("atl-map"), big = document.getElementById("atl-img"), read = document.getElementById("atl-read");
+  const dIn = document.getElementById("atl-d"), dOut = document.getElementById("atl-dv"), pBtn = document.getElementById("atl-play"), snd = document.getElementById("atl-snd");
+  const f = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2);
+  const sheet = (k) => `media/atlas2/${ob}_d${k}`;
+  const pos = (i, j) => `${(i / 6) * 100}% ${((6 - j) / 6) * 100}%`;
+  const SEG = 6, IN = 0.8, OUT = 5.2;
+  const A = [new Audio(), new Audio()]; let cur = 0;
+  A.forEach(a => { a.preload = "auto"; a.volume = 0; a.addEventListener("timeupdate", () => { if (a.seg != null && a.currentTime > a.seg * SEG + OUT) a.currentTime = a.seg * SEG + IN; }); });
+  const main = document.getElementById("au");
+  function fade(a, to, ms) { const from = a.volume, t0 = performance.now(); (function st(t) { const k = Math.min(1, (t - t0) / ms); a.volume = from + (to - from) * k; if (k < 1) requestAnimationFrame(st); else if (to === 0) a.pause(); })(t0); }
+  function tune() {
+    if (!playing) return;
+    const next = A[1 - cur], src = sheet(d) + ".mp3", seg = sel[1] * 7 + sel[0];
+    if (A[cur].src.endsWith(src) && A[cur].seg === seg && !A[cur].paused) return;
+    const go = () => { next.seg = seg; next.currentTime = seg * SEG + IN; next.volume = 0; next.play().then(() => { fade(next, 1, 250); fade(A[cur], 0, 250); cur = 1 - cur; }).catch(() => {}); };
+    if (!next.src.endsWith(src)) { next.src = src; next.addEventListener("loadedmetadata", go, {once: true}); next.load(); } else go();
+  }
+  function stopAll() { playing = false; A.forEach(a => fade(a, 0, 200)); pBtn.textContent = "Play"; }
+  function build() {
+    map.innerHTML = "";
+    for (let j = 6; j >= 0; j--) for (let i = 0; i < 7; i++) {
+      const c = document.createElement("div"); c.dataset.i = i; c.dataset.j = j; c.setAttribute("role", "gridcell");
+      c.setAttribute("aria-label", `P ${f(PV[i])}, A ${f(PV[j])}`);
+      const im = document.createElement("span"); im.className = "atl-dot"; im.style.backgroundImage = `url(${sheet(d)}.jpg)`; im.style.backgroundPosition = pos(i, j); c.appendChild(im); map.appendChild(c);
+    }
+    show();
+  }
+  function show() {
+    map.querySelectorAll(".on").forEach(e => e.classList.remove("on"));
+    const cell = map.querySelector(`[data-i="${sel[0]}"][data-j="${sel[1]}"]`); if (cell) cell.classList.add("on");
+    big.style.backgroundImage = `url(${sheet(d)}.jpg)`; big.style.backgroundPosition = pos(sel[0], sel[1]);
+    read.innerHTML = `<b>${NAMES[ob]}</b><br><span class="cp">P ${f(PV[sel[0]])}</span> &nbsp;<span class="ca">A ${f(PV[sel[1]])}</span> &nbsp;<span class="cd">D ${f(DV[d])}</span>`;
+    dOut.textContent = "D " + f(DV[d]); cube(); tune();
+  }
+  function cube() {
+    const P = (p, a, dd) => [110 + p * 55 + a * 28, 95 - dd * 55 + a * -22 * 0 - a * 18];
+    const corner = (x, y, z) => P(x, y, z);
+    let g = "";
+    const E = [[-1,-1,-1,1,-1,-1],[-1,1,-1,1,1,-1],[-1,-1,1,1,-1,1],[-1,1,1,1,1,1],[-1,-1,-1,-1,1,-1],[1,-1,-1,1,1,-1],[-1,-1,1,-1,1,1],[1,-1,1,1,1,1],[-1,-1,-1,-1,-1,1],[1,-1,-1,1,-1,1],[-1,1,-1,-1,1,1],[1,1,-1,1,1,1]];
+    for (const e of E) { const a = corner(e[0], e[1], e[2]), b = corner(e[3], e[4], e[5]); g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#555" stroke-width="1"/>`; }
+    const z = DV[d] / 0.8, sl = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([x, y]) => corner(x, y, z).join(",")).join(" ");
+    g += `<polygon points="${sl}" fill="rgba(74,163,223,.18)" stroke="#4aa3df" stroke-width="1.5"/>`;
+    const pt = corner(PV[sel[0]] / 0.9, PV[sel[1]] / 0.9, z);
+    g += `<circle cx="${pt[0]}" cy="${pt[1]}" r="6" fill="#ff6f59" stroke="#fff" stroke-width="1.5"/>`;
+    const lx = corner(1.25, -1, -1), ly = corner(1, 1.3, -1), lz = corner(-1, -1, 1.25);
+    g += `<text x="${lx[0]}" y="${lx[1] + 4}" fill="#f5a623" font-size="11">P</text><text x="${ly[0]}" y="${ly[1]}" fill="#e8505b" font-size="11">A</text><text x="${lz[0] - 4}" y="${lz[1]}" fill="#4aa3df" font-size="11">D</text>`;
+    document.getElementById("atl-cube").innerHTML = g;
+  }
+  function pick(ev) {
+    const r = map.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+    const i = Math.max(0, Math.min(6, Math.floor(x * 7))), j = 6 - Math.max(0, Math.min(6, Math.floor(y * 7)));
+    if (i !== sel[0] || j !== sel[1]) { sel = [i, j]; show(); }
+  }
+  let down = false;
+  map.addEventListener("pointerdown", ev => { down = true; map.setPointerCapture(ev.pointerId); if (snd.checked && !playing) { playing = true; pBtn.textContent = "Stop"; if (main) main.pause(); } pick(ev); tune(); });
+  map.addEventListener("pointermove", ev => { if (down) pick(ev); });
+  map.addEventListener("pointerup", () => { down = false; });
+  map.addEventListener("keydown", ev => {
+    const k = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1]}[ev.key]; if (!k) return;
+    ev.preventDefault(); sel = [Math.max(0, Math.min(6, sel[0] + k[0])), Math.max(0, Math.min(6, sel[1] + k[1]))]; show();
+  });
+  dIn.addEventListener("input", () => { d = +dIn.value; build(); });
+  document.querySelectorAll(".atl-seg button").forEach(b => b.addEventListener("click", () => {
+    ob = b.dataset.o; document.querySelectorAll(".atl-seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); build();
+  }));
+  pBtn.addEventListener("click", () => { if (playing) stopAll(); else { playing = true; pBtn.textContent = "Stop"; if (main) main.pause(); tune(); } });
+  if (main) main.addEventListener("play", () => { if (playing) stopAll(); });
+  build();
+})();
+</script>
+</body>
+</html>

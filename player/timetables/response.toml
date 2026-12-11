@@ -1,0 +1,22 @@
+mode = "demo"
+duration = 40.0
+seed = 5
+
+[[at]]
+t = 0.0
+awake = 1
+room = 0.1
+phase = 0.2
+sparkle = false
+acrylic = false
+caption = "安静"
+
+[[at]]
+t = 15.0
+room = 1.0
+caption = "房间热闹起来"
+
+[[at]]
+t = 28.0
+room = 0.1
+caption = "房间安静下来"

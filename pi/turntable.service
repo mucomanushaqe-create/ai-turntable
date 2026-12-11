@@ -1,0 +1,19 @@
+# 唱片机：通电自启。装到 ~/.config/systemd/user/，由 setup.sh 完成。
+# 桌面自动登录后启动 run.py；run.py 再启动并看护各个程序。run.py 自己退出时由 systemd 拉起。
+# 屏幕还没准备好时光会先失败，run.py 隔 2 秒重试，音乐不受影响。
+
+[Unit]
+Description=Turntable (sense, state, music, light, arm, voice)
+After=pipewire.service wireplumber.service
+
+[Service]
+WorkingDirectory=%h/turntable/player
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=SDL_VIDEODRIVER=wayland
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/turntable/player/.venv/bin/python run.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

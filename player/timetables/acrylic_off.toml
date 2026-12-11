@@ -1,0 +1,12 @@
+mode = "demo"
+duration = 24.0
+seed = 3
+
+[[at]]
+t = 0.0
+awake = 1
+room = 0.7
+phase = 0.2
+sparkle = false
+acrylic = false
+caption = "亚克力模拟关"

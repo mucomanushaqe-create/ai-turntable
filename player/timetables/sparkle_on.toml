@@ -1,0 +1,12 @@
+mode = "demo"
+duration = 40.0
+seed = 2
+
+[[at]]
+t = 0.0
+awake = 1
+room = 0.6
+phase = 0.2
+sparkle = true
+acrylic = false
+caption = "点缀音开"

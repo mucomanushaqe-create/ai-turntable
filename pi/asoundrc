@@ -1,0 +1,18 @@
+# 装到树莓派的 ~/.asoundrc（setup.sh 做）。
+# mic_shared：让 sense 和 voice 同时读麦克风板 XVF3800。直接打开声卡只能有一个程序读，第二个会报「设备忙」。
+# 2026-12-07 在 Pi 4B 上实测：两个程序同时读，6 路读数一致。
+# 声卡按名字找（C16K6Ch 是出厂固件「16 kHz、6 路」的卡名），不按编号：编号重插后会变。换固件后卡名和下面三个数都要跟着改。
+pcm.mic_shared {
+    type dsnoop
+    ipc_key 847201
+    slave {
+        pcm "hw:CARD=C16K6Ch,DEV=0"
+        channels 6
+        rate 16000
+        format S16_LE
+    }
+    hint {
+        show on
+        description "turntable shared microphone"
+    }
+}
